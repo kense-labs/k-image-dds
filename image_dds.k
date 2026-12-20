@@ -1,7 +1,7 @@
 namespace image_dds;
 
 import std;
-import .internal.core;
+import .internal.image_dds_core;
 
 struct DdsHeader {
     magic_ok:    bool = true,
@@ -32,14 +32,14 @@ fn read_texture(fmt: const u8[:], req: DdsHeader&) -> DdsTexture {
     if !req.magic_ok || req.header_size != 124 {
         return DdsTexture { ok: false, rc: 1, .. };
     }
-    let blk = core::block_bytes(fmt);
+    let blk = image_dds_core::block_bytes(fmt);
     if blk == 0 {
         return DdsTexture { ok: false, rc: 2, .. };
     }
     if req.width <= 0 || req.height <= 0 || req.width > 16384 || req.height > 16384 {
         return DdsTexture { ok: false, rc: 3, .. };
     }
-    let max_mips = core::max_mip_levels(req.width, req.height);
+    let max_mips = image_dds_core::max_mip_levels(req.width, req.height);
     if req.mip_count <= 0 || req.mip_count > max_mips {
         return DdsTexture { ok: false, rc: 4, .. };
     }
@@ -48,6 +48,6 @@ fn read_texture(fmt: const u8[:], req: DdsHeader&) -> DdsTexture {
         rc:          0,
         block_size:  blk,
         mip_count:   req.mip_count,
-        total_bytes: core::mip_chain_bytes(req.width, req.height, req.mip_count, fmt),
+        total_bytes: image_dds_core::mip_chain_bytes(req.width, req.height, req.mip_count, fmt),
     };
 }

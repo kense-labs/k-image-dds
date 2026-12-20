@@ -1,4 +1,4 @@
-namespace core;
+namespace image_dds_core;
 
 import std;
 
