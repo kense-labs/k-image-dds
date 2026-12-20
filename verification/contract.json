@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K DirectDraw Surface (DDS) 纹理头与 BC/DXT 块压缩 Mipmap 链大小计算器，支持 DXT1/DXT3/DXT5/BC7 与 RGBA。",
+  "domain": "FourCC 格式、宽高、Mip 级数与最大合法层级校验共 32 组 DDS 纹理验证。",
+  "mutant": [
+    "    if req.mip_count <= 0 || req.mip_count > max_mips {",
+    "    if req.mip_count <= 0 || req.mip_count > max_mips + 1 {"
+  ]
+}
