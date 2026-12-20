@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `12357ebc7bd3192ae1c2638ea04ee97e2e480144`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `879118ce33ebeeaab137689e7a8b55f5afd9b4b0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K DirectDraw Surface (DDS) 纹理头与 BC/DXT 块压缩 Mipmap 链大小计算器，支持 DXT1/DXT3/DXT5/BC7 与 RGBA。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 4 个，为假的有 20 个。
 - 输入边界为FourCC 格式、宽高、Mip 级数与最大合法层级校验共 32 组 DDS 纹理验证。

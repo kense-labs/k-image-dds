@@ -1,6 +1,6 @@
 # k-image-dds
 
-K1419 · 纹理文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1419 · 纹理文件 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K DirectDraw Surface (DDS) 纹理头与 BC/DXT 块压缩 Mipmap 链大小计算器，支持 DXT1/DXT3/DXT5/BC7 与 RGBA。
 
@@ -11,7 +11,7 @@ K1419 · 纹理文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import image_dds;`：
 
 ```sh
-k add kense-labs/k-image-dds --version "^0.1.0"
+k add kense-labs/k-image-dds --version "^0.1.1"
 k lock
 k audit
 ```
