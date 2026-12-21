@@ -19,7 +19,7 @@ struct DdsTexture {
     total_bytes: i64  = 0,
 }
 
-fn dds_diagnostic(rc: i64) -> const u8[:] {
+inline fn dds_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_dds_header"; }
     if rc == 2 { return "unsupported_texture_format"; }
@@ -28,7 +28,7 @@ fn dds_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn read_texture(fmt: const u8[:], req: DdsHeader&) -> DdsTexture {
+inline fn read_texture(fmt: const u8[:], req: DdsHeader&) -> DdsTexture {
     if !req.magic_ok || req.header_size != 124 {
         return DdsTexture { ok: false, rc: 1, .. };
     }

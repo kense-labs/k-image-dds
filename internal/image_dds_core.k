@@ -2,14 +2,14 @@ namespace image_dds_core;
 
 import std;
 
-fn block_bytes(fmt: const u8[:]) -> i64 {
+inline fn block_bytes(fmt: const u8[:]) -> i64 {
     if fmt == "DXT1" { return 8; }
     if fmt == "DXT3" || fmt == "DXT5" || fmt == "BC7 " { return 16; }
     if fmt == "RGBA" { return 4; }
     return 0;
 }
 
-fn max_mip_levels(w: i64, h: i64) -> i64 {
+inline fn max_mip_levels(w: i64, h: i64) -> i64 {
     var d = if w > h { w } else { h };
     var levels: i64 = 1;
     while d > 1 {
@@ -19,7 +19,7 @@ fn max_mip_levels(w: i64, h: i64) -> i64 {
     return levels;
 }
 
-fn mip_chain_bytes(w: i64, h: i64, mips: i64, fmt: const u8[:]) -> i64 {
+inline fn mip_chain_bytes(w: i64, h: i64, mips: i64, fmt: const u8[:]) -> i64 {
     let blk = block_bytes(fmt);
     let is_rgba = fmt == "RGBA";
     var cw = w;
